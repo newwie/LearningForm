@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Design Request Form</title>
+  <style>
+    :root {
+      --navy: #0f2b5b;
+      --blue: #17479e;
+      --sky: #dfe9fb;
+      --gold: #f2c94c;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #cfd8e3;
+      --surface: #ffffff;
+      --soft: #f7f9fc;
+      --soft-blue: #eef4ff;
+      --soft-gold: #fff8e1;
+      --soft-pink: #fff1f2;
+      --success: #eaf7ee;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px;
+      background: linear-gradient(180deg, #f5f8ff 0%, #f8fafc 100%);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--ink);
+    }
+
+    .sheet {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid #d8e1ee;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(15, 43, 91, 0.08);
+    }
+
+    .hero {
+      padding: 28px 32px 24px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0)),
+        linear-gradient(135deg, var(--navy), var(--blue));
+      color: white;
+      position: relative;
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(242, 201, 76, 0.22), transparent 30%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 10px 0 0;
+      max-width: 700px;
+      color: rgba(255,255,255,0.88);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .hero-meta {
+      position: relative;
+      z-index: 1;
+      min-width: 270px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      color: rgba(255,255,255,0.78);
+    }
+
+    .hero-meta div {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #fff;
+    }
+
+    .content {
+      padding: 26px;
+      background: var(--surface);
+    }
+
+    .section {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      background: linear-gradient(180deg, #f9fbff 0%, #eef4ff 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 15px;
+      letter-spacing: 0.01em;
+      color: var(--navy);
+    }
+
+    .section-title span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 220px 1fr 220px 1fr;
+      border-top: 0;
+    }
+
+    .field-label,
+    .field-input {
+      min-height: 48px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+    }
+
+    .grid > *:nth-child(4n) { border-right: 0; }
+
+    .field-label {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+      font-size: 13px;
+    }
+
+    .field-input {
+      background: white;
+      color: #0f172a;
+      font-size: 13px;
+    }
+
+    .full-row {
+      grid-column: 1 / -1;
+      border-bottom: 1px solid var(--line);
+      padding: 14px;
+      background: #fff;
+    }
+
+    .muted-note {
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    textarea,
+    input[type="text"],
+    input[type="date"] {
+      width: 100%;
+      border: 1px solid #d8e1ee;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+
+    textarea:focus,
+    input:focus {
+      border-color: #7da2ef;
+      box-shadow: 0 0 0 4px rgba(23, 71, 158, 0.08);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .check-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px;
+      border: 1px solid #dbe4f0;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .check-item input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--blue);
+    }
+
+    .check-item strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .check-item small {
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 12px;
+    }
+
+    .assessment-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+
+    .assessment-table th,
+    .assessment-table td {
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      vertical-align: top;
+      padding: 14px;
+      font-size: 13px;
+    }
+
+    .assessment-table th:last-child,
+    .assessment-table td:last-child { border-right: 0; }
+
+    .assessment-table th {
+      background: var(--soft-blue);
+      color: var(--navy);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .assessment-table td:first-child {
+      width: 230px;
+      font-weight: 700;
+      color: #334155;
+      background: #fbfdff;
+    }
+
+    .assessment-table tr.preference td {
+      background: var(--soft-pink);
+      font-weight: 700;
+      color: #7f1d1d;
+      text-align: center;
+    }
+
+    .assessment-table tr:last-child td { border-bottom: 0; }
+
+    .radio-cell {
+      width: 78px;
+      text-align: center;
+    }
+
+    .radio-cell input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .badge.blue { background: var(--soft-blue); color: var(--blue); }
+    .badge.gold { background: var(--soft-gold); color: #8a6700; }
+    .badge.green { background: var(--success); color: #1f6b3b; }
+
+    .footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: #eef2f7;
+      color: #334155;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: white;
+      box-shadow: 0 10px 24px rgba(23, 71, 158, 0.22);
+    }
+
+    .btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .confirm-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .confirm-modal.active {
+      display: flex;
+    }
+
+    .confirm-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .confirm-card {
+      position: relative;
+      width: min(520px, calc(100vw - 32px));
+      background: #ffffff;
+      border: 1px solid #d8e1ee;
+      border-radius: 20px;
+      box-shadow: 0 24px 80px rgba(15, 43, 91, 0.22);
+      padding: 28px;
+      text-align: center;
+    }
+
+    .confirm-card h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      color: var(--navy);
+    }
+
+    .confirm-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .field-error {
+      border-color: #dc2626 !important;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.08) !important;
+      background: #fff9f9 !important;
+    }
+
+    .field-error-group {
+      outline: 2px solid rgba(220, 38, 38, 0.12);
+      border-radius: 14px;
+    }
+
+    .submission-notice {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 10000;
+      display: none;
+    }
+
+    .submission-notice.active {
+      display: block;
+    }
+
+    .submission-card {
+      width: min(460px, calc(100vw - 32px));
+      background: #ffffff;
+      border: 1px solid #d8e1ee;
+      border-left: 6px solid var(--blue);
+      border-radius: 18px;
+      box-shadow: 0 18px 44px rgba(15, 43, 91, 0.18);
+      padding: 18px 18px 18px 16px;
+      display: grid;
+      grid-template-columns: 40px 1fr auto;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .submission-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    .submission-copy h4 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .submission-copy p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #475569;
+    }
+
+    .submission-close {
+      border: 0;
+      background: transparent;
+      color: #64748b;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .submission-close:hover {
+      color: var(--navy);
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 180px 1fr; }
+      .grid > * { border-right: 1px solid var(--line) !important; }
+      .grid > *:nth-child(2n) { border-right: 0 !important; }
+      .checks { grid-template-columns: 1fr; }
+      .assessment-table { display: block; overflow-x: auto; }
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 14px; }
+      .hero { padding: 22px 20px; }
+      .content { padding: 14px; }
+      .hero h1 { font-size: 28px; }
+      .grid { grid-template-columns: 1fr; }
+      .field-label, .field-input { border-right: 0 !important; }
+
+      .submission-notice {
+        top: 16px;
+        right: 16px;
+        left: 16px;
+      }
+
+      .submission-card {
+        width: 100%;
+        grid-template-columns: 40px 1fr;
+      }
+
+      .submission-close {
+        grid-column: 2;
+        justify-self: end;
+        margin-top: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">Payreto Learning and Development</div>
+          <h1>Learning Design Request Form</h1>
+          <p>Use this form to request learning materials, workshops, assessments, and blended programs. The format follows your current structure while presenting the header and section styling in a cleaner, more polished Payreto-aligned layout.</p>
+        </div>
+        <div class="hero-meta">
+          <strong>Request Notes</strong>
+          <div>Expected delivery date should reflect project priority and scope. Smaller learning requests may require 2 to 3 weeks.</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="section">
+        <div class="section-title">
+          <h2>Request Details</h2>
+          <span>Complete all applicable fields</span>
+        </div>
+        <div class="grid">
+          <div class="field-label">Requested by</div>
+          <div class="field-input"><input type="text" placeholder="Enter request owner" required /></div>
+          <div class="field-label">Date requested</div>
+          <div class="field-input"><input type="date" required /></div>
+
+          <div class="field-label">Department</div>
+          <div class="field-input"><input type="text" placeholder="Enter department" required /></div>
+          <div class="field-label">Expected delivery</div>
+          <div class="field-input"><input type="date" required /></div>
+
+          <div class="field-label">Role</div>
+          <div class="field-input"><input type="text" placeholder="Enter role or team" required /></div>
+          <div class="field-label">Stakeholder</div>
+          <div class="field-input"><input type="text" placeholder="Add request sponsor" required /></div>
+
+          <div class="field-label">POC</div>
+          <div class="field-input"><input type="text" placeholder="Reviewer or approver" required /></div>
+          <div class="field-label">End-user</div>
+          <div class="field-input"><input type="text" placeholder="Target learners" required /></div>
+
+          <div class="field-label">SME</div>
+          <div class="field-input"><input type="text" placeholder="Content provider or reviewer" required /></div>
+          <div class="field-label">Priority</div>
+          <div class="field-input"><input type="text" placeholder="High, medium, or low" required /></div>
+
+          <div class="full-row">
+            <div class="muted-note">Please specify learning objectives, measurable goals, and expected outcomes.</div>
+            <div style="margin-top:10px;"><textarea placeholder="Training or learning material purpose" required></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>Material Output</h2>
+          <span>Select all that apply</span>
+        </div>
+        <div class="checks">
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <strong>Presentation Slides</strong>
+              <small>PowerPoint or Google Slides deck for facilitated delivery.</small>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <strong>PDF Learning Material</strong>
+              <small>Job aids, manuals, or reference guides for learners.</small>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <strong>Animated Video</strong>
+              <small>Short format material that may require motion design or editing.</small>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <strong>eLearning or LMS Module</strong>
+              <small>Interactive learning module such as microlearning or compliance content.</small>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <strong>LMS Quiz or Assessment</strong>
+              <small>Knowledge checks, scored quizzes, or competency-based evaluations.</small>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <strong>Other Output</strong>
+              <small>Use for formats outside the standard request types.</small>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>Training Outline</h2>
+          <span>Define the scope of topics to include</span>
+        </div>
+        <div class="full-row" style="border-bottom:0;">
+          <textarea placeholder="Example: Topic 1, subtopic 1, subtopic 2, activity, case study, coaching practice" required></textarea>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>Training Content</h2>
+          <span>Specify how content will be provided</span>
+        </div>
+        <div class="checks">
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <strong>Existing material</strong>
+              <small>For updates or revisions to materials already created.</small>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <strong>SME provided content</strong>
+              <small>SME shares references, source material, or content inputs for creation.</small>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <div>
+              <strong>Researched content</strong>
+              <small>Content needs to be developed from internal or external research.</small>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>Training Assessment</h2>
+          <span>Choose the preferred approach</span>
+        </div>
+        <table class="assessment-table">
+          <tr>
+            <th style="width:230px;">Approach</th>
+            <th>Pros</th>
+            <th>Cons</th>
+            <th>Best use case</th>
+            <th style="width:78px;">Select</th>
+          </tr>
+          <tr>
+            <td>2 to 8 hour instructor-led training <div class="badge blue">Facilitated</div></td>
+            <td>Allows deep discussion, live practice, and real-time clarification. Strong for skill-building and feedback.</td>
+            <td>High effort to schedule and facilitate. Limited for large-scale rollout.</td>
+            <td>Complex, high-stakes topics that need interaction and coaching.</td>
+            <td class="radio-cell"><input type="radio" name="approach" /></td>
+          </tr>
+          <tr>
+            <td>0 to 2 hour instructor-led training <div class="badge gold">Focused session</div></td>
+            <td>More manageable and easier to schedule. Useful for targeted knowledge transfer.</td>
+            <td>Less time for practice and follow-up. Can feel rushed for layered topics.</td>
+            <td>Quick sessions, refreshers, and concise topic introductions.</td>
+            <td class="radio-cell"><input type="radio" name="approach" /></td>
+          </tr>
+          <tr>
+            <td>eLearning self-paced module <div class="badge green">Scalable</div></td>
+            <td>Flexible and accessible anytime. Works well for foundational and repeatable learning.</td>
+            <td>Weaker for complex discussion-based learning. Needs thoughtful design to stay engaging.</td>
+            <td>Foundational knowledge, onboarding, and pre-work content.</td>
+            <td class="radio-cell"><input type="radio" name="approach" /></td>
+          </tr>
+          <tr>
+            <td>Blended learning <div class="badge blue">End-to-end</div></td>
+            <td>Combines flexibility, live support, and reinforcement for stronger retention.</td>
+            <td>Needs coordination, sequencing, and more planning across formats.</td>
+            <td>Full programs and skill-based journeys that need both scale and depth.</td>
+            <td class="radio-cell"><input type="radio" name="approach" /></td>
+          </tr>
+          <tr class="preference">
+            <td colspan="5">No assessment needed</td>
+          </tr>
+        </table>
+      </section>
+
+      <div class="footer-actions">
+        <button class="btn btn-secondary" type="button">Save Draft</button>
+        <button class="btn btn-primary" type="button">Submit Request</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwG5-cZZvgTpxf_y8m2YKV-X2QDZZKVAY6ZnmOsDP8pbgJuD_JP-IcZArW55R8J7n7O/exec";
+
+    const formInputs = Array.from(document.querySelectorAll('input[type="text"], input[type="date"], textarea'));
+    const submitButton = document.querySelector('.btn-primary');
+    const saveDraftButton = document.querySelector('.btn-secondary');
+    let hasSubmitted = false;
+
+    const modal = document.createElement('div');
+    modal.className = 'confirm-modal';
+    modal.innerHTML = `
+      <div class="confirm-backdrop"></div>
+      <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <h3 id="confirmTitle">Confirm Submission</h3>
+        <p>Please review your entries before submitting. Are you sure all information provided is complete and accurate?</p>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-secondary" id="editSubmission">Edit</button>
+          <button type="button" class="btn btn-primary" id="continueSubmission">Continue Submission</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const submissionNotice = document.createElement('div');
+    submissionNotice.className = 'submission-notice';
+    submissionNotice.innerHTML = `
+      <div class="submission-card" role="status" aria-live="polite">
+        <div class="submission-icon">✓</div>
+        <div class="submission-copy">
+          <h4>Request Submitted</h4>
+          <p>Your request has been submitted successfully. One of the People Development Team members will communicate with you through Slack.</p>
+        </div>
+        <button type="button" class="submission-close" aria-label="Close notification">Close</button>
+      </div>
+    `;
+    document.body.appendChild(submissionNotice);
+
+    function clearErrors() {
+      formInputs.forEach(input => input.classList.remove('field-error'));
+      document.querySelectorAll('.field-error-group').forEach(el => el.classList.remove('field-error-group'));
+    }
+
+    function validateForm() {
+      clearErrors();
+      let isValid = true;
+
+      formInputs.forEach(input => {
+        if (!input.value.trim()) {
+          input.classList.add('field-error');
+          isValid = false;
+        }
+      });
+
+      const materialChecks = document.querySelectorAll('.section:nth-of-type(2) input[type="checkbox"]');
+      const contentChecks = document.querySelectorAll('.section:nth-of-type(4) input[type="checkbox"]');
+      const approachRadio = document.querySelector('input[type="radio"][name="approach"]:checked');
+
+      if (![...materialChecks].some(input => input.checked)) {
+        document.querySelector('.section:nth-of-type(2) .checks').classList.add('field-error-group');
+        isValid = false;
+      }
+
+      if (![...contentChecks].some(input => input.checked)) {
+        document.querySelector('.section:nth-of-type(4) .checks').classList.add('field-error-group');
+        isValid = false;
+      }
+
+      if (!approachRadio) {
+        document.querySelector('.assessment-table').classList.add('field-error-group');
+        isValid = false;
+      }
+
+      return isValid;
+    }
+
+    function getFormData() {
+      const checkedMaterialOutput = Array.from(
+        document.querySelectorAll('.section:nth-of-type(2) input[type="checkbox"]:checked')
+      ).map(input => input.closest('.check-item').querySelector('strong').textContent.trim());
+
+      const checkedTrainingContent = Array.from(
+        document.querySelectorAll('.section:nth-of-type(4) input[type="checkbox"]:checked')
+      ).map(input => input.closest('.check-item').querySelector('strong').textContent.trim());
+
+      const selectedApproach = document.querySelector('input[type="radio"][name="approach"]:checked');
+
+      const approachLabel = selectedApproach
+        ? selectedApproach.closest('tr').querySelector('td').innerText.trim()
+        : '';
+
+      return {
+        requestedBy: document.querySelector('input[placeholder="Enter request owner"]').value.trim(),
+        dateRequested: document.querySelectorAll('input[type="date"]')[0].value,
+        department: document.querySelector('input[placeholder="Enter department"]').value.trim(),
+        expectedDelivery: document.querySelectorAll('input[type="date"]')[1].value,
+        role: document.querySelector('input[placeholder="Enter role or team"]').value.trim(),
+        stakeholder: document.querySelector('input[placeholder="Add request sponsor"]').value.trim(),
+        poc: document.querySelector('input[placeholder="Reviewer or approver"]').value.trim(),
+        endUser: document.querySelector('input[placeholder="Target learners"]').value.trim(),
+        sme: document.querySelector('input[placeholder="Content provider or reviewer"]').value.trim(),
+        priority: document.querySelector('input[placeholder="High, medium, or low"]').value.trim(),
+        purpose: document.querySelector('textarea[placeholder="Training or learning material purpose"]').value.trim(),
+        materialOutput: checkedMaterialOutput,
+        trainingOutline: document.querySelector('textarea[placeholder*="Example: Topic 1"]').value.trim(),
+        trainingContent: checkedTrainingContent,
+        assessmentApproach: approachLabel
+      };
+    }
+
+    function showSubmissionNotice(isRepeatSubmission = false) {
+      const title = submissionNotice.querySelector('h4');
+      const body = submissionNotice.querySelector('p');
+
+      if (isRepeatSubmission) {
+        title.textContent = 'Request Already Submitted';
+        body.textContent = 'You already submitted this request and it is now ongoing. For any questions, you may reach out to the People Development Team members through Slack.';
+      } else {
+        title.textContent = 'Request Submitted';
+        body.textContent = 'Your request has been submitted successfully. One of the People Development Team members will communicate with you through Slack.';
+      }
+
+      submissionNotice.classList.add('active');
+    }
+
+    function lockFormAfterSubmit() {
+      const allInputs = document.querySelectorAll('input, textarea, select, button');
+      allInputs.forEach(el => {
+        if (el.classList.contains('submission-close')) return;
+        if (el.id === 'editSubmission' || el.id === 'continueSubmission') return;
+        el.disabled = true;
+        if (el.tagName === 'TEXTAREA' || el.type === 'text' || el.type === 'date') {
+          el.setAttribute('readonly', true);
+        }
+      });
+
+      document.querySelectorAll('.check-item').forEach(el => {
+        el.style.opacity = '0.7';
+        el.style.pointerEvents = 'none';
+      });
+
+      document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.style.pointerEvents = 'none';
+      });
+    }
+
+    submitButton.addEventListener('click', function () {
+      if (hasSubmitted) {
+        showSubmissionNotice(true);
+        return;
+      }
+
+      if (!validateForm()) {
+        alert('Please complete all required fields before submitting the form.');
+        return;
+      }
+
+      modal.classList.add('active');
+    });
+
+    saveDraftButton.addEventListener('click', function () {
+      alert('Draft saved locally in the current session view.');
+    });
+
+    document.getElementById('editSubmission').addEventListener('click', function () {
+      modal.classList.remove('active');
+    });
+
+    document.getElementById('continueSubmission').addEventListener('click', async function () {
+  try {
+    modal.classList.remove('active');
+
+    const payload = getFormData();
+
+    const response = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      alert('Submission failed: ' + result.message);
+      return;
+    }
+
+    hasSubmitted = true;
+    submitButton.disabled = true;
+    submitButton.textContent = 'Request Submitted';
+
+    lockFormAfterSubmit();
+    showSubmissionNotice();
+
+  } catch (error) {
+    alert('Submission failed. Please try again.');
+    console.error(error);
+  }
+
+    });
+
+    modal.querySelector('.confirm-backdrop').addEventListener('click', function () {
+      modal.classList.remove('active');
+    });
+
+    submissionNotice.querySelector('.submission-close').addEventListener('click', function () {
+      submissionNotice.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
